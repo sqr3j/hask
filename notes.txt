@@ -1,0 +1,92 @@
+Tue Nov 24 11:31:20 CET 2026
+
+The ASCII base-85 encoding uses the characters ! through u and the character z
+ord '!'
+33
+ord 'u'
+117
+ord 'z'
+122
+
+ghci> ord '!'
+33
+ghci> ord 'u'
+117
+ghci> ord 'z'
+122
+ghci> 117-33
+84 -- the max digit for base85
+
+haskell bit operators
+import Data.Bits
+AND .&.
+shiftR
+
+generate sequence
+import Data.List (unfoldr)
+// also iterate
+
+fromIntegral :: (Integral a, Num b) => a -> b
+
+pdf reference 1.0 opensource adobe
+
+search: endstream
+
+J..)6T`?p&<!J9%_[umg"B7/Z7KNXbN'S+,*Q/&"OLT'FLIDK#!n`$"<Atdi`\Vn%b%)&'cA*VnK\CJY(sF>c!Jnl@RM]WM;jjH6Gnc75idkL5]+cPZKEBPWdR>FF(kj1_R%W_d&/jS!;iuad7h?[L-F$+]]0A3Ck*$I0KZ?;<)CJtqi65XbVc3\n5ua:Q/=0$W<#N3U;H,MQKqfg1?:lUpR;6oN[C2E4ZNr8Udn.'p+?#X+1>0Kuk$bCDF/(3fL5]Oq)^kJZ!C2H1'TO]Rl?Q:&'<5&iP!$Rq;BXRecDN[IJB`,)o8XJOSJ9sDS]hQ;Rj@!ND)bD_q&C\g:inYC%)&u#:u,M6Bm%IY!Kb1+":aAa'S`ViJglLb8<W9k6Yl\\0McJQkDeLWdPN?9A'jX*al>iG1p&i;eVoK&juJHs9%;Xomop"5KatWRT"JQ#qYuL,JD?M$0QP)lKn06l1apKDC@\qJ4B!!(5m+j.7F790m(Vj8l8Q:_CZ(Gm1%X\N1&u!FKHMB~>
+
+/Length 528
+65 characters per row rows 1-7: 65*7=455
+last row (nr 8) 66 char
+ghci> 7*65 + 66
+521
++ 7 \n I believe, 521 + 7 = 528
+bbedit shows exactly 528 characters when copy paste
+
+b6 file: no partial implementation, last chunk partial
+
+Thu Nov 26 10:25:56 CET 2026
+c1 file
+it looks like the appended zero bytes are appended from the right, so the number gets really big
+1 byte - will become the leading byte after append
+
+ghci> partial [0x4c, 0x5b]
+("9Nq","9NqJs")
+ghci> partial [0x44, 0x5b]
+("6sB","6sBWk")
+ghci> partial [0x44, 0x5b, 0xee]
+("6sK'","6sK'Z")
+ghci> partial [0x44, 0x5b, 0x2f]
+("6sD;","6sD;E")
+
+verify: https://cryptii.com/pipes/ascii85-encoding/
+some results are false I believe for instance 2 bytes 00 00 decoded as z
+cipherregister.com better in this regard
+
+Napad!
+ghci> partial [0x44, 0x5b, 0x2f, 0x3f]
+("6sD</","6sD</")
+
+use partial for the full quartet
+
+Nov 27'26
+c2.hs
+ord '!' = 33
+ord 'u' = 117
+
+c2 - is done completed
+[Usage]
+decodes converts input to bytes in decimal
+start displays output in hex
+
+ghci> decode "ABCD"
+[100,201,158]
+ghci> start "AB,C"
+["64","c7","14"]
+
+need now
+string in multiline
+"abc\
+\xyz\
+\mxy"
+
+
