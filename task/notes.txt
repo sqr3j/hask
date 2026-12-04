@@ -1,0 +1,97 @@
+Thu Dec  3 08:53:20 CET 2026
+starting over I guess
+
+ideas paste into file; use unlines
+unlines :: [String] -> String
+to remove \n
+
+import Data.List (intercalate)
+[a] -> [[a]] -> [a]
+
+e - emit code
+i -> increment width from 9 bits to 10 for ex.
+stream of [e, i, e, e, i]
+accumulator Encoder fields width and output?
+
+inserted 511 x = x with new width
+inserted 1023
+inserted 2047
+inserted/ created 4095 = 
+
+wanted to start from the LZW encoding but will start from ASCII I guess
+- encode into ASCII85 from bytes into text
+
+now I need to encode any number of bytes, for that I need chunks function
+that will later be reused to split bit stream into bytes
+Real World Haskell, Chapter 12. Barcode recognition
+
+(file f1.hs)
+Usage:
+ghci> part [1,2,3,4]
+"!<N?+"
+encAsc bytes
+encAsc [1,2,3,4,5]
+"!<N?+\"T"
+
+Thu Dec  3 10:50:07 CET 2026
+
+File f2.hs
+
+ghci> go "BABAABAAA"
+T {prefix = [65,65], entry = 261, entries = fromList [([65,65],260),([65,66],257),([65,66,65],259),([66,65],256),([66,65,65],258)], out = [E 66,E 65,E 256,E 257,E 65,E 260]}
+
+go will be renamed; clash with f1
+
+ghci> go "BABAABRRRA"
+T {prefix = [65], entry = 262, entries = fromList [([65,66],257),([65,66,82],259),([66,65],256),([66,65,65],258),([82,82],260),([82,82,65],261)], out = [E 66,E 65,E 256,E 257,E 82,E 260,E 65]}
+
+ghci> go "aaabbbbbbaabaaba"
+T {prefix = [97,97,98,97], entry = 262, entries = fromList [([97,97],256),([97,97,98],257),([97,97,98,97],261),([98,98],258),([98,98,98],259),([98,98,98,97],260)], out = [E 97,E 256,E 98,E 258,E 259,E 257,E 261]}
+
+beautiful
+Thu Dec  3 13:40:06 CET 2026
+
+Now: 
+Encoder with 
+After the EOD marker (code value 257), any leftover bits in the final byte are set to 0.
+
+ghci> printf "%09b\n" 257
+1 0000 0001
+takes 9 bits
+
+where are the leftover bits, in the end?
+
+
+-----------
+Usage c3.hs
+the content of the file copy/paste via textEdit
+-rw-r--r--@ 1 home  staff   532 Dec  4 14:27 data.txt
+
+test <- readFile "data.txt"
+length test = 532
+
+> lines test
+-- converts into lines; strips \n
+> concat it
+remove last 2 characters
+> decode it
+decode a string
+writeFile "tmp" $ show it
+
+Usage c4.hs
+load bytes
+start it
+writeFile ...
+should be [256, ..., 257]
+
+Usage d2.hs
+load from file
+convert
+tail
+init to strip first and last
+start it
+"2 J \rBT\r/F1 12 Tf\r0 Tc 0 Tw 72.5 712 TD [ (Unencoded streams can be read easily)65 (,)] TJ\r0 -14 TD [ (b)20 (ut generally tak)10 (e more space than \\311)] TJ\rT* (encoded streams.)Tj\r0 -28 TD [ (Se)25 (v)15 (eral encoding methods are a)20 (v)25 (ailable in PDF)80 (.)] TJ\r0 -14 TD (Some are used for compression and others simply)Tj\rT* [ (to represent binary data in an )55 (ASCII format.)] TJ\rT* (Some of the compression encoding methods are suitable )Tj\rT* (for both data and images, while others are suitable only )Tj\rT* (for continuous-tone images.)Tj\rET\r"
+
+length it 558
+
+
