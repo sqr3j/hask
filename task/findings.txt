@@ -14,10 +14,10 @@ but in later revisions there is a unicode character on line 4
 
 &/jS!;iuad7h?[L-F$+]]0A3Ck*$I0KZ?;<)CJtqi65Xb
 
-ghci> "L−F"
+ghci> "L-F"
 "L\8722F"
 
-Decimal 8722 in Unicode is the minus sign (−), which sits at code point U+2212 (hex 2212).
+Decimal 8722 in Unicode is the minus sign (-), which sits at code point U+2212 (hex 2212).
 
 2200 Mathematical operators
 
