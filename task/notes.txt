@@ -94,4 +94,29 @@ start it
 
 length it 558
 
+----------------------------
+Mon  7 Dec 2026 11:01:04 CET
+
+ task % od -c v3
+0000000    A   B   C  \n   D   E   F   G  \n   H   I  \n                
+0000014
+
+ghci> r1 <- readFile "v3"
+ghci> r1
+"ABC\nDEFG\nHI\n"
+
+ghci> test r1
+["ABC","DEFG","HI"]
+ghci> lines r1
+["ABC","DEFG","HI"]
+
+lines strips \n character:t
+
+lines :: String -> [String]
+
+ghci> lines r1
+["ABC","DEFG","HI"]
+
+ghci> unlines it
+"ABC\nDEFG\nHI\n"
 
